@@ -95,9 +95,25 @@ galleryContainer.addEventListener('click', event => {
   const largeImageSrc = event.target.dataset.source;
   const imageAlt = event.target.alt;
 
-  const instance = basicLightbox.create(`
+  const instance = basicLightbox.create(
+    `
     <img src="${largeImageSrc}" alt="${imageAlt}" width="1112" height="640">
-  `);
+  `,
+    {
+      onShow: () => {
+        window.addEventListener('keydown', onEscKeyPress);
+      },
+      onClose: () => {
+        window.removeEventListener('keydown', onEscKeyPress);
+      },
+    }
+  );
 
   instance.show();
+
+  function onEscKeyPress(event) {
+    if (event.code === 'Escape') {
+      instance.close();
+    }
+  }
 });
