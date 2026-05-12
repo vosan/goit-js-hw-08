@@ -87,4 +87,17 @@ galleryContainer.innerHTML = galleryMarkup;
 
 galleryContainer.addEventListener('click', event => {
   event.preventDefault();
+
+  if (event.target.nodeName !== 'IMG') {
+    return;
+  }
+
+  const largeImageSrc = event.target.dataset.source;
+  const imageAlt = event.target.alt;
+
+  const instance = basicLightbox.create(`
+    <img src="${largeImageSrc}" alt="${imageAlt}" width="1112" height="640">
+  `);
+
+  instance.show();
 });
